@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PedalPack – Support</title>
+  <meta name="description" content="PedalPack Support – FAQ, troubleshooting HealthKit and Calendar permissions, and contact details.">
+  <title>PedalPack – Támogatás</title>
   <style>
     :root { color-scheme: light dark; --bg: #0f1115; --card: #181b22; --text: #f3f5f8; --muted: #a8b0be; --accent: #4ade80; --border: #2a2f3a; }
     @media (prefers-color-scheme: light) { :root { --bg: #f6f7f9; --card: #ffffff; --text: #12151a; --muted: #525b6a; --accent: #16a34a; --border: #e2e6ec; } }
@@ -23,6 +24,7 @@
     h2 { margin: 24px 0 8px; font-size: 1.15rem; }
     p, li { color: var(--muted); }
     a { color: var(--accent); }
+    footer { margin-top: 20px; font-size: 0.88rem; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -47,13 +49,27 @@
         <a href="privacy.html">Adatvédelmi tájékoztató</a>
       </nav>
       <h1>Támogatás – PedalPack</h1>
-      <p>Hibabejelentéshez vagy kérdéshez írj ide: <a href="mailto:pedalpack@icloud.com">pedalpack@icloud.com</a></p>
+      <p>Hibabejelentéshez, kérdéshez vagy visszajelzéshez írj ide: <a href="mailto:pedalpack@icloud.com">pedalpack@icloud.com</a></p>
+
+      <h2>Követelmények és működés</h2>
+      <p>A PedalPack iOS-alapú kerékpáros alkalmazás, amely az Apple Health (HealthKit) kerékpáros tevékenységeit olvassa, és kizárólag írási jogosultsággal hoz létre naptáreseményeket (a meglévő bejegyzéseket nem olvassa).</p>
 
       <h2>Gyakori kérdések</h2>
       <ul>
-        <li><strong>Nem jelennek meg a bringás adatok:</strong> ellenőrizd az iPhone <em>Beállítások → Appok → Egészség → Adathozzáférés és eszközök → PedalPack</em> menüben az olvasási engedélyeket.</li>
+        <li><strong>Nem jelennek meg a bringás adatok:</strong> ellenőrizd az iPhone <em>Beállítások → Appok → Egészség → Adathozzáférés és eszközök → PedalPack</em> menüben, hogy engedélyezve van-e a kerékpáros adatok olvasása.</li>
         <li><strong>Nem jönnek létre a naptáresemények:</strong> ellenőrizd a naptár-hozzáférést a <em>Beállítások → Adatvédelem és biztonság → Naptárak</em> résznél (csak írási jog).</li>
+        <li><strong>Hogyan vonhatom vissza az engedélyeket?</strong> A fenti Beállítások menüpontokban bármikor kikapcsolhatod a HealthKit- és a naptár-hozzáférést.</li>
       </ul>
+
+      <h2>Mit küldj hibajelentéskor?</h2>
+      <ul>
+        <li>Az app verziószáma (ha elérhető a névjegy/beállítások részben).</li>
+        <li>iPhone-modell és iOS-verzió.</li>
+        <li>Rövid leírás a lépésekről, amelyekkel a hiba előjött (képernyőkép nélkül, ha egészségügyi adat látszana rajta).</li>
+      </ul>
+
+      <h2>Köszönetnyilvánítás</h2>
+      <p>A PedalPack elkészülését a <strong>GeneralStar</strong> támogatta.</p>
     </article>
 
     <article class="card" data-i18n="en" hidden>
@@ -62,18 +78,41 @@
         <a href="privacy.html">Privacy Policy</a>
       </nav>
       <h1>Support – PedalPack</h1>
-      <p>For bug reports or questions, email: <a href="mailto:pedalpack@icloud.com">pedalpack@icloud.com</a></p>
+      <p>For bug reports, questions, or feedback, email: <a href="mailto:pedalpack@icloud.com">pedalpack@icloud.com</a></p>
+
+      <h2>Requirements &amp; How It Works</h2>
+      <p>PedalPack is an iOS cycling app that reads cycling workouts from Apple Health (HealthKit) and uses write-only access to create calendar events (it never reads existing calendar entries).</p>
 
       <h2>FAQ</h2>
       <ul>
-        <li><strong>Cycling workouts aren't showing up:</strong> check <em>Settings → Apps → Health → Data Access &amp; Devices → PedalPack</em>.</li>
+        <li><strong>Cycling workouts aren't showing up:</strong> check <em>Settings → Apps → Health → Data Access &amp; Devices → PedalPack</em> to confirm read access is enabled.</li>
         <li><strong>Calendar events aren't created:</strong> check <em>Settings → Privacy &amp; Security → Calendars</em> (write-only access).</li>
+        <li><strong>How do I revoke permissions?</strong> You can disable HealthKit and Calendar access anytime in iPhone Settings.</li>
       </ul>
+
+      <h2>What to Include in a Bug Report</h2>
+      <ul>
+        <li>App version (if shown in the app).</li>
+        <li>iPhone model and iOS version.</li>
+        <li>Brief steps to reproduce the issue (avoid screenshots that expose sensitive health data).</li>
+      </ul>
+
+      <h2>Credits</h2>
+      <p>Development of PedalPack was supported by <strong>GeneralStar</strong>.</p>
     </article>
+
+    <footer>
+      <span>PedalPack</span>
+      <a href="mailto:pedalpack@icloud.com">pedalpack@icloud.com</a>
+    </footer>
   </main>
 
   <script>
     (function () {
+      const titles = {
+        hu: "PedalPack – Támogatás",
+        en: "PedalPack – Support"
+      };
       const saved = localStorage.getItem("pedalpack_lang");
       const browserLang = (navigator.language || "hu").toLowerCase().startsWith("en") ? "en" : "hu";
       let lang = (saved === "hu" || saved === "en") ? saved : browserLang;
@@ -82,6 +121,7 @@
         lang = next;
         localStorage.setItem("pedalpack_lang", lang);
         document.documentElement.lang = lang;
+        document.title = titles[lang] || titles.hu;
         document.querySelectorAll("[data-i18n]").forEach(el => {
           el.hidden = el.getAttribute("data-i18n") !== lang;
         });
